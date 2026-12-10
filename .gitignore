@@ -1,6 +1,7 @@
 # Dependencies
 node_modules/
 venv/
+venvsource/
 
 # Environment variables & secrets
 .env
