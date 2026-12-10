@@ -86,7 +86,7 @@ new_list
 numbers
 
 def greet():
-    print('greet all of you ', numbers)
+    print(f"hello numbers are {numbers}")
 
 
 greet()
@@ -98,4 +98,41 @@ def check_weather(temp):
     else:
         print("Nice temperature")
 
-check_weather()
+check_weather(35)
+
+counter = 0  # Global variable
+
+def increment():
+    global counter  # Declare we want to modify the global variable
+    counter += 1
+
+counter = 0 
+increment()
+increment()
+print(counter)  # 2
+
+# Bad - using global variable
+total = 0
+
+def add_to_total(amount):
+    global total
+    total += amount
+
+# Good - using parameters and return
+def add_amounts(current_total, amount):
+    return current_total + amount
+
+
+total = add_amounts(total, 10)
+total = add_amounts(total, 20)
+print(total)  # 30
+
+total = add_to_total(20)
+print(total)
+
+def introduce(name , age=90):
+    print(f"My name is {name}")
+    print(f"I am {age} years old")
+
+introduce("sunil",35)
+introduce("Sunil",100)
